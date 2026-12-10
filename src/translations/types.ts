@@ -30,6 +30,8 @@ export type Translation = {
         bio2: string;
         bio3: string;
         portfolio: string;
+        awardLabel: string;
+        awardDesc: string;
     };
     services: {
         title: string;

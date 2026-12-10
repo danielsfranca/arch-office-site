@@ -1320,14 +1320,27 @@ export default function Home() {
                 </div>
               </div>
 
-              <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "2rem" }}>
+              <div
+                className="about-media-col no-scrollbar"
+                style={{
+                  flex: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: "1.75rem",
+                  maxHeight: "85vh",
+                  overflowY: "auto",
+                  padding: "0.5rem 0"
+                }}
+              >
                 <div
                   className="about-image"
                   style={{
                     position: "relative",
                     width: "100%",
-                    maxWidth: "400px",
+                    maxWidth: "360px",
                     aspectRatio: "3/4",
+                    flexShrink: 0,
                     overflow: "hidden",
                     boxShadow: "0 20px 50px rgba(0,0,0,0.1)",
                     animation: "fade-in 1s ease-out 0.2s backwards"
@@ -1363,11 +1376,69 @@ export default function Home() {
                     padding: 0,
                     display: "flex",
                     alignItems: "center",
-                    gap: "0.5rem"
+                    gap: "0.5rem",
+                    flexShrink: 0
                   }}
                 >
                   {t.about.portfolio} <ArrowRight size={14} />
                 </button>
+
+                <div
+                  style={{
+                    marginTop: "0.25rem",
+                    paddingTop: "1.5rem",
+                    borderTop: "1px solid #f0f0f0",
+                    width: "100%",
+                    maxWidth: "360px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "1.25rem",
+                    flexShrink: 0,
+                    animation: "fade-in 1s ease-out 0.35s backwards"
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "76px",
+                      height: "76px",
+                      flexShrink: 0
+                    }}
+                  >
+                    <Image
+                      src="/aha-shortlist-2026.webp"
+                      alt="Shortlist Architecture Hunter Awards 2026"
+                      fill
+                      sizes="76px"
+                      style={{ objectFit: "contain", mixBlendMode: "multiply" }}
+                    />
+                  </div>
+                  <div style={{ textAlign: "left" }}>
+                    <p
+                      style={{
+                        fontSize: "0.65rem",
+                        fontWeight: 300,
+                        letterSpacing: "0.35em",
+                        textTransform: "uppercase",
+                        color: "#999",
+                        marginBottom: "0.35rem"
+                      }}
+                    >
+                      {t.about.awardLabel}
+                    </p>
+                    <p
+                      style={{
+                        fontSize: "11px",
+                        fontWeight: 300,
+                        lineHeight: 1.6,
+                        letterSpacing: "0.03em",
+                        color: "#555",
+                        opacity: 0.85
+                      }}
+                      dangerouslySetInnerHTML={{ __html: t.about.awardDesc }}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </section>

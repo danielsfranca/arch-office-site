@@ -31,7 +31,9 @@ export const pt: Translation = {
         bio1: "A arquitetura de Daniel Soares França nasce da convergência entre a precisão técnica e a sensibilidade projetual. Graduando pelo <strong>IAU-USP</strong> e Engenheiro Civil formado pela <strong>UFU</strong>, tem sua trajetória alicerçada em uma compreensão profunda do construir.",
         bio2: "Sua visão foi refinada internacionalmente em <strong>Zurique, Suíça</strong>, colaborando com o escritório <em>merkli degen architekten</em>, onde absorveu o rigor do detalhamento europeu e a excelência em projetos de arquitetura. No Brasil, atuou nos renomados <em>Acayaba + Rosenberg</em> e <em>VAGA</em>, desenvolvendo arquitetura residencial e comercial de alto padrão.",
         bio3: "O estúdio combina essa bagagem global com pesquisa acadêmica em tecnologias construtivas e modelagem BIM avançada, criando espaços que não apenas habitam o presente, mas dialogam com a memória e a técnica.",
-        portfolio: "portfólio acadêmico"
+        portfolio: "portfólio acadêmico",
+        awardLabel: "Premiação",
+        awardDesc: "Finalista do concurso internacional <em>Architecture Hunter Awards</em>, com o projeto \"Observatório da Terra: Estação dos Araxás\"."
     },
     services: {
         title: "Serviços",
