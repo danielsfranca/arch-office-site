@@ -28,7 +28,7 @@ export const pt: Translation = {
         signatureAlt: "Assinatura Daniel França",
         name: "Daniel Soares França",
         role: "arquiteto & engenheiro civil",
-        bio1: "A arquitetura de Daniel Soares França nasce da convergência entre a precisão técnica e a sensibilidade projetual. Graduando pelo <strong>IAU-USP</strong> e Engenheiro Civil formado pela <strong>UFU</strong>, sua trajetória é alicerçada em uma compreensão profunda do construir.",
+        bio1: "A arquitetura de Daniel Soares França nasce da convergência entre a precisão técnica e a sensibilidade projetual. Graduando pelo <strong>IAU-USP</strong> e Engenheiro Civil formado pela <strong>UFU</strong>, tem sua trajetória alicerçada em uma compreensão profunda do construir.",
         bio2: "Sua visão foi refinada internacionalmente em <strong>Zurique, Suíça</strong>, colaborando com o escritório <em>merkli degen architekten</em>, onde absorveu o rigor do detalhamento europeu e a excelência em projetos de arquitetura. No Brasil, atuou nos renomados <em>Acayaba + Rosenberg</em> e <em>VAGA</em>, desenvolvendo arquitetura residencial e comercial de alto padrão.",
         bio3: "O estúdio combina essa bagagem global com pesquisa acadêmica em tecnologias construtivas e modelagem BIM avançada, criando espaços que não apenas habitam o presente, mas dialogam com a memória e a técnica.",
         portfolio: "portfólio acadêmico"
@@ -38,12 +38,16 @@ export const pt: Translation = {
         subtitle: "O Que Fazemos",
         items: {
             architecture: {
-                title: "Projeto de Arquitetura",
+                title: "Concepção Arquitetônica",
                 desc: "Concepção de espaços que unem estética, função e a identidade única de quem habita."
             },
             interiors: {
-                title: "Projeto de Interiores",
+                title: "Concepção de Interiores",
                 desc: "Ambientes pensados para o bem-estar, com foco em conforto, design atemporal e exclusividade."
+            },
+            authorshipConsulting: {
+                title: "Consultoria de Autoria",
+                desc: "Acompanhamento de todas as fases do projeto junto a escritórios parceiros responsáveis pela documentação."
             },
             lighting: {
                 title: "Projeto de Iluminação",
@@ -72,7 +76,7 @@ export const pt: Translation = {
     contact: {
         title: "DEIXE UM RECADO",
         namePlaceholder: "NOME",
-        emailPlaceholder: "EMAIL",
+        emailPlaceholder: "E-MAIL",
         messagePlaceholder: "MENSAGEM",
         sendButton: "Enviar"
     },
@@ -87,7 +91,7 @@ export const pt: Translation = {
         },
         details: {
             loftA: {
-                desc1: "O Loft A surge como um refúgio contemporâneo imerso na paisagem tropical, explorando a honestidade dos materiais em sua forma mais pura. A robustez do concreto pré-fabricado contrasta harmoniosamente com o calor da madeira natural, criando uma atmosfera de serenidade e permanência. Grandes aberturas envidraçadas dissolvem os limites entre interior e exterior, permitindo que a luz e a vegetação se tornem protagonistas da experiência espacial, em um diálogo constante entre a arquitetura e seu entorno.",
+                desc1: "O Loft A surge como um refúgio contemporâneo imerso na paisagem tropical, explorando a honestidade dos materiais em sua forma mais pura. A robustez do concreto pré-fabricado contrasta harmoniosamente com o calor da madeira natural, criando uma atmosfera de serenidade e permanência. Grandes aberturas envidraçadas dissolvem os limites entre interior e exterior, permitindo que a luz e a vegetação se tornem protagonistas da experiência espacial, em um diálogo constante entre a arquitetura e seu entorno.",
                 desc2: "A casa possui área de 78 m², sendo 18 m² da varanda coberta que separa os quartos do restante da casa. O sistema construtivo é o pilar-viga de concreto pré-fabricado, sendo as paredes externas, as escadas e as lajes feitas com concreto alveolar. As paredes internas são de alvenaria e o fechamento de esquadria metálica e vidro temperado. A fachada norte é protegida por um brise horizontal de madeira que dialoga com o ripado."
             },
             casaArcos: {
@@ -95,7 +99,7 @@ export const pt: Translation = {
                 desc2: "Situada em um terreno privilegiado, a residência se orienta para capturar a luz natural e enquadrar as vistas da paisagem. O uso de materiais naturais em tons terrosos reforça a sensação de atemporalidade, enquanto os pátios internos promovem a ventilação cruzada e garantem a privacidade dos moradores."
             },
             quartaEsquina: {
-                desc1: "O projeto Quarta Esquina nasce da intenção de resignificar o espaço urbano através de uma arquitetura que convida ao encontro. Localizado em um ponto de convergência importante, o edifício se volta para a cidade, criando interfaces permeáveis entre o público e o privado.",
+                desc1: "O projeto Quarta Esquina nasce da intenção de ressignificar o espaço urbano por meio de uma arquitetura que convida ao encontro. Localizado em um ponto de convergência importante, o edifício se volta para a cidade, criando interfaces permeáveis entre o público e o privado.",
                 desc2: "A materialidade do concreto aparente dialoga com a estrutura existente, enquanto elementos de transparência sugerem novos usos e dinâmicas. O resultado é uma intervenção que respeita a memória do lugar ao mesmo tempo em que propõe uma nova vitalidade urbana."
             }
         }
@@ -127,7 +131,7 @@ export const pt: Translation = {
                     desc: "Orientação estratégica para elevar o nível visual de portfólios e apresentações de projeto."
                 },
                 artistic: {
-                    title: "Representação artística",
+                    title: "Representação Artística",
                     desc: "Ilustrações com linguagem autoral e expressiva, focadas em transmitir a atmosfera e a emoção."
                 }
             }

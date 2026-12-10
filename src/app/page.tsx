@@ -18,7 +18,7 @@ const projectsData = [
   { id: 11, title: "Casa Arcos", category: "Residencial", year: "2024", src: "/casa-arcos/main.webp" },
   { id: 12, title: "Quarta Esquina", category: "Institucional", year: "2023", src: "/quarta-esquina/main-v2.webp" },
   { id: 201, title: "Renderizações Realistas", category: "Visualização", year: "", src: "/visualizacao/renderizacoes-realistas/_1.webp" },
-  { id: 202, title: "Perspectivas artísticas", category: "Visualização", year: "", src: "/visualizacao/perspectivas-artisticas/Extra 01.webp" },
+  { id: 202, title: "Perspectivas Artísticas", category: "Visualização", year: "", src: "/visualizacao/perspectivas-artisticas/Extra 01.webp" },
 ];
 
 const LOFT_A_IMAGES = [
@@ -1452,7 +1452,7 @@ export default function Home() {
                   {/* Category 2: Visualization */}
                   <div style={{ marginBottom: "4rem", textAlign: "center" }}>
                     <h3 style={{ fontSize: "1rem", textTransform: "uppercase", letterSpacing: "0.2em", color: "var(--text-secondary)", fontWeight: 300 }}>
-                      Vizualização arquitetônica
+                      {t.hero.visualization}
                     </h3>
                   </div>
                   <div className="gallery-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "4rem" }}>

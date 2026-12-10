@@ -37,6 +37,7 @@ export type Translation = {
         items: {
             architecture: { title: string; desc: string };
             interiors: { title: string; desc: string };
+            authorshipConsulting: { title: string; desc: string };
             lighting: { title: string; desc: string };
             management: { title: string; desc: string };
             suppliers: { title: string; desc: string };

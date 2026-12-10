@@ -102,15 +102,13 @@ export default function ArquiteturaPage() {
                             {[
                                 t.services.items.architecture,
                                 t.services.items.interiors,
-                                t.services.items.management,
-                                t.services.items.suppliers,
+                                t.services.items.authorshipConsulting,
                                 t.services.items.supervision,
                                 t.services.items.visualization
                             ].map((service, index) => (
-                                <div key={index} style={{
+                                <div key={index} className="service-card" style={{
                                     textAlign: "center",
                                     position: "relative",
-                                    maxWidth: "auto",
                                     margin: "0"
                                 }}>
                                     <div style={{
@@ -225,16 +223,27 @@ export default function ArquiteturaPage() {
         }
 
         .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 4rem 2rem;
             margin-bottom: 8rem;
         }
 
+        .service-card {
+            flex: 0 1 280px;
+        }
+
         @media (max-width: 900px) {
             .services-grid {
-                grid-template-columns: 1fr;
+                flex-direction: column;
+                align-items: center;
                 gap: 3rem;
+            }
+            .service-card {
+                flex: none;
+                width: 100%;
+                max-width: 320px;
             }
         }
       `}</style>

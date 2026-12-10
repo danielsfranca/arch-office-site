@@ -42,7 +42,7 @@ export default function LoginPage() {
         if (role === 'admin') {
           setTimeout(() => {
             setRole("client");
-            setError("Acesso administrativo negado. Redirecionando para área do cliente...");
+            setError("Acesso administrativo negado. Redirecionando para a área do cliente...");
           }, 1000);
         }
       }

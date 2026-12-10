@@ -23,12 +23,12 @@ export const en: Translation = {
     about: {
         title: "ABOUT THE STUDIO",
         p1: "Daniel França Architecture is a studio operating at the intersection of design practice and visual representation. Founded on the premise that the image is an inseparable part of the architectural process, the office works on two complementary fronts: developing architecture and interior projects, and producing architectural visualization (Archviz) for architects and developers.",
-        p2: "Our methodology rejects generic image production. We robustly understand visualization as a tool for investigation and synthesis. For us, rendering is building virtually: it demands technical reading, structural understanding, and sensitivity to light and materials.",
+        p2: "Our methodology rejects generic image production. We understand visualization as a tool for investigation and synthesis. For us, rendering is building virtually: it demands technical reading, structural understanding, and sensitivity to light and materials.",
         p3: "Whether designing spaces or translating third-party projects into images, the focus remains the same: architectural clarity, technical rigor, and a quiet aesthetic that values the essence of the built object.",
         signatureAlt: "Daniel França Signature",
         name: "Daniel Soares França",
         role: "architect & civil engineer",
-        bio1: "Daniel Soares França's architecture stems from the convergence of technical precision and design sensitivity. Graduating from <strong>IAU-USP</strong> and as a Civil Engineer from <strong>UFU</strong>, his trajectory is grounded in a deep understanding of building.",
+        bio1: "Daniel Soares França's architecture stems from the convergence of technical precision and design sensitivity. Graduating from <strong>IAU-USP</strong> and holding a Civil Engineering degree from <strong>UFU</strong>, he grounds his trajectory in a deep understanding of building.",
         bio2: "His vision was refined internationally in <strong>Zurich, Switzerland</strong>, collaborating with the office <em>merkli degen architekten</em>, where he absorbed the rigor of European detailing and excellence in architectural projects. In Brazil, he worked at the renowned <em>Acayaba + Rosenberg</em> and <em>VAGA</em>, developing high-end residential and commercial architecture.",
         bio3: "The studio combines this global background with academic research in construction technologies and advanced BIM modeling, creating spaces that not only inhabit the present but dialogue with memory and technique.",
         portfolio: "academic portfolio"
@@ -38,12 +38,16 @@ export const en: Translation = {
         subtitle: "What We Do",
         items: {
             architecture: {
-                title: "Architecture Design",
+                title: "Architectural Conception",
                 desc: "Conception of spaces that unite aesthetics, function, and the unique identity of those who inhabit them."
             },
             interiors: {
-                title: "Interior Design",
+                title: "Interior Conception",
                 desc: "Environments designed for well-being, focusing on comfort, timeless design, and exclusivity."
+            },
+            authorshipConsulting: {
+                title: "Design Authorship Consulting",
+                desc: "Monitoring all phases of the project alongside partner offices responsible for documentation."
             },
             lighting: {
                 title: "Lighting Design",
@@ -95,7 +99,7 @@ export const en: Translation = {
                 desc2: "Situated on a privileged terrain, the residence is oriented to capture natural light and frame landscape views. The use of natural materials in earthy tones reinforces the sense of timelessness, while internal courtyards promote cross-ventilation and ensure residents' privacy."
             },
             quartaEsquina: {
-                desc1: "The Quarta Esquina project is born from the intention to resignify urban space through architecture that invites encounter. Located at an important convergence point, the building turns towards the city, creating permeable interfaces between public and private.",
+                desc1: "The Quarta Esquina project is born from the intention to re-signify urban space through architecture that invites encounter. Located at an important convergence point, the building turns towards the city, creating permeable interfaces between public and private.",
                 desc2: "The materiality of exposed concrete dialogues with the existing structure, while elements of transparency suggest new uses and dynamics. The result is an intervention that respects the memory of the place while proposing new urban vitality."
             }
         }
@@ -111,8 +115,8 @@ export const en: Translation = {
             title: "Images that Communicate",
             items: {
                 render: {
-                    title: "Photorealist Renders",
-                    desc: "Images that capture light and materiality with precision, anticipating built reality."
+                    title: "Photorealistic Renders",
+                    desc: "Images that capture light and materiality with precision, anticipating the built reality."
                 },
                 plans: {
                     title: "Humanized Plans",
@@ -128,7 +132,7 @@ export const en: Translation = {
                 },
                 artistic: {
                     title: "Artistic Representation",
-                    desc: "Illustrations with authorial and expressive language, focused on transmitting atmosphere and emotion."
+                    desc: "Illustrations with authorial and expressive language, focused on conveying atmosphere and emotion."
                 }
             }
         },
