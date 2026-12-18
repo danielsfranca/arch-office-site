@@ -46,7 +46,8 @@ const QUARTA_ESQUINA_IMAGES = [
   "/quarta-esquina/implantacao.webp",
   "/quarta-esquina/corte.webp",
   "/quarta-esquina/elevacao-oeste.webp",
-  "/quarta-esquina/planta-inferior.webp"
+  "/quarta-esquina/planta-inferior.webp",
+  "/quarta-esquina/elevacao-qe.webp"
 ];
 
 const OBSERVATORIO_ARAXAS_IMAGES = [
@@ -2117,6 +2118,16 @@ export default function Home() {
                     />
                   </div>
 
+                  {/* 5. Elevação QE */}
+                  <div style={{ display: "flex", justifyContent: "center", width: "100%", marginTop: "4rem" }}>
+                    <img
+                      src="/quarta-esquina/elevacao-qe.webp"
+                      alt="Elevação QE"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/quarta-esquina/elevacao-qe.webp"); }}
+                      style={{ width: "100%", maxWidth: "1200px", height: "auto", objectFit: "contain", cursor: "zoom-in" }}
+                    />
+                  </div>
+
                 </div>
               )}
 
@@ -2130,18 +2141,73 @@ export default function Home() {
                       src="/observatorio-araxas/000.webp"
                       alt="Observatório da Terra - Vista 000"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/000.webp"); }}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in" }}
                     />
                   </div>
 
-                  {/* 2. Text 1 — Project Concept */}
-                  <div className="project-detail-split" style={{ display: "flex", gap: "2rem", margin: "4rem 0 0 0" }}>
+                  {/* 2. Text 1 — Project Concept + Award Badge */}
+                  <div className="project-detail-split" style={{ display: "flex", gap: "4rem", margin: "4rem 0 0 0", alignItems: "center" }}>
                     <div style={{ flex: 3, textAlign: "left", lineHeight: "1.8", color: "#555", fontSize: "12px", fontWeight: 300, opacity: 0.85 }}>
                       <p>
                         {t.projects.details.observatorioAraxas.concept}
                       </p>
                     </div>
-                    <div className="project-detail-split-spacer" style={{ flex: 4 }} />
+                    <div style={{ flex: 4, display: "flex", justifyContent: "flex-end" }}>
+                      <div
+                        style={{
+                          width: "100%",
+                          maxWidth: "380px",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "1.25rem",
+                          padding: "1.5rem 0",
+                          borderTop: "1px solid #f0f0f0",
+                          borderBottom: "1px solid #f0f0f0"
+                        }}
+                      >
+                        <div
+                          style={{
+                            position: "relative",
+                            width: "76px",
+                            height: "76px",
+                            flexShrink: 0
+                          }}
+                        >
+                          <Image
+                            src="/aha-shortlist-2026.webp"
+                            alt="Shortlist Architecture Hunter Awards 2026"
+                            fill
+                            sizes="76px"
+                            style={{ objectFit: "contain", mixBlendMode: "multiply" }}
+                          />
+                        </div>
+                        <div style={{ textAlign: "left" }}>
+                          <p
+                            style={{
+                              fontSize: "0.65rem",
+                              fontWeight: 300,
+                              letterSpacing: "0.35em",
+                              textTransform: "uppercase",
+                              color: "#999",
+                              marginBottom: "0.35rem"
+                            }}
+                          >
+                            {t.about.awardLabel}
+                          </p>
+                          <p
+                            style={{
+                              fontSize: "11px",
+                              fontWeight: 300,
+                              lineHeight: 1.6,
+                              letterSpacing: "0.03em",
+                              color: "#555",
+                              opacity: 0.85
+                            }}
+                            dangerouslySetInnerHTML={{ __html: t.about.awardDesc }}
+                          />
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   {/* 3. Image 00 */}
@@ -2150,7 +2216,7 @@ export default function Home() {
                       src="/observatorio-araxas/00.webp"
                       alt="Observatório da Terra - Vista 00"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/00.webp"); }}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in" }}
                     />
                   </div>
 
@@ -2160,7 +2226,7 @@ export default function Home() {
                       src="/observatorio-araxas/1.webp"
                       alt="Observatório da Terra - Vista 1"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/1.webp"); }}
-                      style={{ width: "85%", maxWidth: "1100px", height: "auto", objectFit: "contain", cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "85%", maxWidth: "1100px", height: "auto", objectFit: "contain", cursor: "zoom-in" }}
                     />
                   </div>
 
@@ -2187,13 +2253,13 @@ export default function Home() {
                       src="/observatorio-araxas/4.1.webp"
                       alt="Observatório da Terra - Vista 4.1"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/4.1.webp"); }}
-                      style={{ width: "48%", height: "auto", objectFit: "contain", cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "48%", height: "auto", objectFit: "contain", cursor: "zoom-in" }}
                     />
                     <img
                       src="/observatorio-araxas/5.webp"
                       alt="Observatório da Terra - Vista 5"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/5.webp"); }}
-                      style={{ width: "42%", height: "auto", objectFit: "contain", cursor: "zoom-in", marginBottom: "4rem", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "42%", height: "auto", objectFit: "contain", cursor: "zoom-in", marginBottom: "4rem" }}
                     />
                   </div>
 
@@ -2203,7 +2269,7 @@ export default function Home() {
                       src="/observatorio-araxas/6.1.webp"
                       alt="Observatório da Terra - Vista 6.1"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/6.1.webp"); }}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in" }}
                     />
                   </div>
 
@@ -2226,7 +2292,7 @@ export default function Home() {
                       src="/observatorio-araxas/7.webp"
                       alt="Observatório da Terra - Vista 7 (Capa)"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/7.webp"); }}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in" }}
                     />
                   </div>
 
@@ -2243,13 +2309,13 @@ export default function Home() {
                       src="/observatorio-araxas/11.1.webp"
                       alt="Observatório da Terra - Vista 11.1"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/11.1.webp"); }}
-                      style={{ width: "44%", height: "auto", objectFit: "contain", cursor: "zoom-in", marginBottom: "3rem", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "44%", height: "auto", objectFit: "contain", cursor: "zoom-in", marginBottom: "3rem" }}
                     />
                     <img
                       src="/observatorio-araxas/27.webp"
                       alt="Observatório da Terra - Vista 27"
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/27.webp"); }}
-                      style={{ width: "48%", height: "auto", objectFit: "contain", cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                      style={{ width: "48%", height: "auto", objectFit: "contain", cursor: "zoom-in" }}
                     />
                   </div>
 
