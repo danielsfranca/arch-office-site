@@ -14,10 +14,10 @@ import { useLanguage } from "@/context/LanguageContext";
 
 // Mock Data for Projects
 const projectsData = [
+  { id: 13, title: "Observatório da Terra: Estação dos Araxás", category: "Institucional", year: "2026", src: "/observatorio-araxas/7.webp" },
   { id: 100, title: "Loft A", category: "Residencial", year: "2021", src: "/loft-a-cover.webp" },
   { id: 11, title: "Casa Arcos", category: "Residencial", year: "2024", src: "/casa-arcos/main.webp" },
   { id: 12, title: "Quarta Esquina", category: "Institucional", year: "2023", src: "/quarta-esquina/main-v2.webp" },
-  { id: 13, title: "Observatório da Terra: Estação dos Araxás", category: "Institucional", year: "2026", src: "/observatorio-araxas/7.webp" },
   { id: 201, title: "Renderizações Realistas", category: "Visualização", year: "", src: "/visualizacao/renderizacoes-realistas/_1.webp" },
   { id: 202, title: "Perspectivas Artísticas", category: "Visualização", year: "", src: "/visualizacao/perspectivas-artisticas/Extra 01.webp" },
   { id: 203, title: "Peças Gráficas e Diagramação", category: "Visualização", year: "", src: "/visualizacao/pecas-graficas/1_500-planta-sonhos.webp" },
@@ -47,8 +47,7 @@ const QUARTA_ESQUINA_IMAGES = [
   "/quarta-esquina/implantacao.webp",
   "/quarta-esquina/corte.webp",
   "/quarta-esquina/elevacao-oeste.webp",
-  "/quarta-esquina/planta-inferior.webp",
-  "/quarta-esquina/elevacao-qe.webp"
+  "/quarta-esquina/planta-inferior.webp"
 ];
 
 const OBSERVATORIO_ARAXAS_IMAGES = [
@@ -150,12 +149,10 @@ const PECAS_GRAFICAS_GRID_IMAGES = [
   "/loft-a-plan.webp",
   "/loft-a-section.webp",
   "/casa-arcos/planta.webp",
-  "/casa-arcos/fachada.webp",
   "/quarta-esquina/implantacao.webp",
   "/quarta-esquina/corte.webp",
   "/quarta-esquina/elevacao-oeste.webp",
   "/quarta-esquina/planta-inferior.webp",
-  "/quarta-esquina/elevacao-qe.webp",
 ];
 
 const PECAS_GRAFICAS_IMAGES = [
@@ -2231,12 +2228,12 @@ export default function Home() {
                     />
                   </div>
 
-                  {/* 5. Elevação QE */}
+                  {/* 5. Elevação Oeste */}
                   <div style={{ display: "flex", justifyContent: "center", width: "100%", marginTop: "4rem" }}>
                     <img
-                      src="/quarta-esquina/elevacao-qe.webp"
-                      alt="Elevação QE"
-                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/quarta-esquina/elevacao-qe.webp"); }}
+                      src="/quarta-esquina/elevacao-oeste.webp"
+                      alt="Elevação Oeste"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/quarta-esquina/elevacao-oeste.webp"); }}
                       style={{ width: "100%", maxWidth: "1200px", height: "auto", objectFit: "contain", cursor: "zoom-in" }}
                     />
                   </div>
