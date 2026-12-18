@@ -528,3 +528,77 @@ body {
     opacity: 1;
   }
 }
+
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+/* Horizontal Scrollable Rolls (Projects & Full Project Gallery) */
+.horizontal-roll-strip {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.horizontal-roll-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.horizontal-roll-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.horizontal-roll-strip::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.18);
+  border-radius: 2px;
+}
+
+.horizontal-roll-strip::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.horizontal-project-item {
+  flex: 0 0 calc((100% - 6rem) / 3);
+  min-width: 280px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1024px) {
+  .horizontal-project-item {
+    flex: 0 0 calc((100% - 3rem) / 2);
+    min-width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .horizontal-project-item {
+    flex: 0 0 82vw;
+    min-width: 240px;
+  }
+
+  .project-detail-split {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+    margin: 2rem 0 !important;
+  }
+
+  .project-detail-split-spacer {
+    display: none !important;
+  }
+
+  .project-detail-duo {
+    flex-direction: column !important;
+    gap: 2.5rem !important;
+    width: 100% !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  .project-detail-duo img {
+    height: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-bottom: 0 !important;
+  }
+}
+

@@ -17,6 +17,7 @@ const projectsData = [
   { id: 100, title: "Loft A", category: "Residencial", year: "2021", src: "/loft-a-cover.webp" },
   { id: 11, title: "Casa Arcos", category: "Residencial", year: "2024", src: "/casa-arcos/main.webp" },
   { id: 12, title: "Quarta Esquina", category: "Institucional", year: "2023", src: "/quarta-esquina/main-v2.webp" },
+  { id: 13, title: "Observatório da Terra: Estação dos Araxás", category: "Institucional", year: "2026", src: "/observatorio-araxas/7.webp" },
   { id: 201, title: "Renderizações Realistas", category: "Visualização", year: "", src: "/visualizacao/renderizacoes-realistas/_1.webp" },
   { id: 202, title: "Perspectivas Artísticas", category: "Visualização", year: "", src: "/visualizacao/perspectivas-artisticas/Extra 01.webp" },
 ];
@@ -46,6 +47,56 @@ const QUARTA_ESQUINA_IMAGES = [
   "/quarta-esquina/corte.webp",
   "/quarta-esquina/elevacao-oeste.webp",
   "/quarta-esquina/planta-inferior.webp"
+];
+
+const OBSERVATORIO_ARAXAS_IMAGES = [
+  "/observatorio-araxas/000.webp",
+  "/observatorio-araxas/00.webp",
+  "/observatorio-araxas/0.webp",
+  "/observatorio-araxas/1.webp",
+  "/observatorio-araxas/2.webp",
+  "/observatorio-araxas/3.webp",
+  "/observatorio-araxas/4.webp",
+  "/observatorio-araxas/4.1.webp",
+  "/observatorio-araxas/5.webp",
+  "/observatorio-araxas/6.webp",
+  "/observatorio-araxas/6.1.webp",
+  "/observatorio-araxas/7.webp",
+  "/observatorio-araxas/8.webp",
+  "/observatorio-araxas/9.webp",
+  "/observatorio-araxas/10.webp",
+  "/observatorio-araxas/11.webp",
+  "/observatorio-araxas/11.1.webp",
+  "/observatorio-araxas/12.webp",
+  "/observatorio-araxas/13.webp",
+  "/observatorio-araxas/14.webp",
+  "/observatorio-araxas/15.webp",
+  "/observatorio-araxas/16.webp",
+  "/observatorio-araxas/17.webp",
+  "/observatorio-araxas/18.webp",
+  "/observatorio-araxas/19.webp",
+  "/observatorio-araxas/20.webp",
+  "/observatorio-araxas/21.webp",
+  "/observatorio-araxas/22.webp",
+  "/observatorio-araxas/23.webp",
+  "/observatorio-araxas/24.webp",
+  "/observatorio-araxas/25.webp",
+  "/observatorio-araxas/26.webp",
+  "/observatorio-araxas/27.webp",
+  "/observatorio-araxas/28.webp",
+  "/observatorio-araxas/29.webp",
+];
+
+const OBSERVATORIO_ARAXAS_FEATURED = [
+  "/observatorio-araxas/7.webp",
+  "/observatorio-araxas/000.webp",
+  "/observatorio-araxas/00.webp",
+  "/observatorio-araxas/1.webp",
+  "/observatorio-araxas/4.1.webp",
+  "/observatorio-araxas/5.webp",
+  "/observatorio-araxas/6.1.webp",
+  "/observatorio-araxas/11.1.webp",
+  "/observatorio-araxas/27.webp",
 ];
 
 const RENDER_REALISTAS_IMAGES = [
@@ -198,6 +249,7 @@ const ProjectCard = ({ project, onSelect, handleMouseEnter, handleMouseLeave }: 
     if (project.id === 100) list = LOFT_A_IMAGES.filter(s => !s.toLowerCase().includes("plan") && !s.toLowerCase().includes("section"));
     if (project.id === 11) list = CASA_ARCOS_IMAGES.filter(s => !s.toLowerCase().includes("planta") && !s.toLowerCase().includes("fachada"));
     if (project.id === 12) list = QUARTA_ESQUINA_IMAGES.filter(s => !s.toLowerCase().includes("implantacao") && !s.toLowerCase().includes("corte") && !s.toLowerCase().includes("elevacao") && !s.toLowerCase().includes("planta"));
+    if (project.id === 13) list = OBSERVATORIO_ARAXAS_FEATURED;
     if (project.id === 201) {
       const mainImages = RENDER_REALISTAS_IMAGES.filter(s => !s.toLowerCase().includes("extra") && !s.toLowerCase().includes("base"));
       list = [project.src, ...mainImages.filter(s => s !== project.src)];
@@ -355,7 +407,31 @@ export default function Home() {
   const [lightboxDirection, setLightboxDirection] = useState<"next" | "prev" | null>(null);
   const [isLightboxAnimating, setIsLightboxAnimating] = useState(false);
   const touchStartXRef = useRef<number | null>(null);
+  const projectsRollRef = useRef<HTMLDivElement>(null);
+  const observatorioRollRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
+
+  const scrollHorizontal = (ref: React.RefObject<HTMLDivElement | null>, dir: "left" | "right") => {
+    if (!ref.current) return;
+    const distance = Math.max(ref.current.clientWidth * 0.7, 320);
+    ref.current.scrollBy({
+      left: dir === "right" ? distance : -distance,
+      behavior: "smooth"
+    });
+  };
+
+  const handleHorizontalWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    if (el.scrollWidth <= el.clientWidth) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      const canScrollRight = e.deltaY > 0 && el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+      const canScrollLeft = e.deltaY < 0 && el.scrollLeft > 1;
+      if (canScrollRight || canScrollLeft) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+      }
+    }
+  };
 
   const cleanPath = (url: string) => url.split("?")[0];
 
@@ -365,6 +441,7 @@ export default function Home() {
     if (LOFT_A_IMAGES.some(s => cleanPath(s) === clean)) return LOFT_A_IMAGES;
     if (CASA_ARCOS_IMAGES.some(s => cleanPath(s) === clean)) return CASA_ARCOS_IMAGES;
     if (QUARTA_ESQUINA_IMAGES.some(s => cleanPath(s) === clean)) return QUARTA_ESQUINA_IMAGES;
+    if (OBSERVATORIO_ARAXAS_IMAGES.some(s => cleanPath(s) === clean)) return OBSERVATORIO_ARAXAS_IMAGES;
     if (RENDER_REALISTAS_IMAGES.some(s => cleanPath(s) === clean)) {
       return RENDER_REALISTAS_IMAGES.filter(s => !s.toLowerCase().includes("base"));
     }
@@ -406,7 +483,8 @@ export default function Home() {
     const isPresentation = !imgUrl.includes("view2") &&
       !imgUrl.includes("renderizacoes") &&
       !imgUrl.includes("perspectivas") &&
-      !imgUrl.includes("plantas");
+      !imgUrl.includes("plantas") &&
+      !imgUrl.includes("observatorio-araxas");
 
     if (isPresentation) {
       return (
@@ -1502,22 +1580,97 @@ export default function Home() {
                 </>
               ) : (
                 <>
-                  {/* Category 1: Selected Projects */}
-                  <div style={{ marginBottom: "4rem", textAlign: "center" }}>
+                  {/* Category 1: Selected Projects (Horizontal Scrollable Roll) */}
+                  <div style={{ marginBottom: "3rem", textAlign: "center" }}>
                     <h3 style={{ fontSize: "1rem", textTransform: "uppercase", letterSpacing: "0.2em", color: "var(--text-secondary)", fontWeight: 300 }}>
                       {t.projects.selected}
                     </h3>
                   </div>
-                  <div className="gallery-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "4rem", marginBottom: "8rem" }}>
-                    {projectsData.filter(p => ["Residencial", "Comercial", "Institucional"].includes(p.category)).map(project => (
-                      <ProjectCard 
-                        key={project.id} 
-                        project={project} 
-                        onSelect={setSelectedProject} 
-                        handleMouseEnter={handleMouseEnter} 
-                        handleMouseLeave={handleMouseLeave} 
-                      />
-                    ))}
+                  <div style={{ position: "relative", marginBottom: "8rem" }}>
+                    <button
+                      type="button"
+                      aria-label="Anterior"
+                      onClick={() => scrollHorizontal(projectsRollRef, "left")}
+                      style={{
+                        position: "absolute",
+                        left: "-1rem",
+                        top: "38%",
+                        transform: "translateY(-50%)",
+                        zIndex: 10,
+                        background: "rgba(255,255,255,0.9)",
+                        border: "1px solid #ececec",
+                        borderRadius: "50%",
+                        width: "36px",
+                        height: "36px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                        color: "#333",
+                        boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
+                        transition: "opacity 0.2s, transform 0.2s"
+                      }}
+                    >
+                      <ChevronLeft size={18} strokeWidth={1.5} />
+                    </button>
+
+                    <div
+                      ref={projectsRollRef}
+                      onWheel={handleHorizontalWheel}
+                      className="horizontal-roll-strip"
+                      style={{
+                        display: "flex",
+                        flexDirection: "row",
+                        gap: "3rem",
+                        overflowX: "auto",
+                        overflowY: "hidden",
+                        scrollSnapType: "x proximity",
+                        paddingBottom: "1.5rem",
+                        paddingLeft: "0.25rem",
+                        paddingRight: "0.25rem"
+                      }}
+                    >
+                      {projectsData.filter(p => ["Residencial", "Comercial", "Institucional"].includes(p.category)).map(project => (
+                        <div key={project.id} className="horizontal-project-item">
+                          <ProjectCard
+                            project={{
+                              ...project,
+                              title: project.id === 13 ? t.projects.details.observatorioAraxas.title : project.title
+                            }}
+                            onSelect={setSelectedProject}
+                            handleMouseEnter={handleMouseEnter}
+                            handleMouseLeave={handleMouseLeave}
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label="Próximo"
+                      onClick={() => scrollHorizontal(projectsRollRef, "right")}
+                      style={{
+                        position: "absolute",
+                        right: "-1rem",
+                        top: "38%",
+                        transform: "translateY(-50%)",
+                        zIndex: 10,
+                        background: "rgba(255,255,255,0.9)",
+                        border: "1px solid #ececec",
+                        borderRadius: "50%",
+                        width: "36px",
+                        height: "36px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                        color: "#333",
+                        boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
+                        transition: "opacity 0.2s, transform 0.2s"
+                      }}
+                    >
+                      <ChevronRight size={18} strokeWidth={1.5} />
+                    </button>
                   </div>
 
                   {/* Category 2: Visualization */}
@@ -1709,7 +1862,7 @@ export default function Home() {
                   marginBottom: "0.5rem",
                   textTransform: "uppercase"
                 }}>
-                  {selectedProject.title}
+                  {selectedProject.id === 13 ? t.projects.details.observatorioAraxas.title : selectedProject.title}
                 </h2>
                 <p style={{
                   fontSize: "0.9rem",
@@ -1962,6 +2115,253 @@ export default function Home() {
                       onClick={(e) => { e.stopPropagation(); setLightboxImage("/quarta-esquina/view2.webp"); }}
                       style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in" }}
                     />
+                  </div>
+
+                </div>
+              )}
+
+              {/* Gallery Content - Specific for Observatório da Terra: Estação dos Araxás (ID 13) */}
+              {selectedProject.id === 13 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "6rem", marginTop: "6rem" }}>
+
+                  {/* 1. Opening Image (000) */}
+                  <div style={{ width: "100%", aspectRatio: "16/9", position: "relative" }}>
+                    <img
+                      src="/observatorio-araxas/000.webp"
+                      alt="Observatório da Terra - Vista 000"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/000.webp"); }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                  </div>
+
+                  {/* 2. Text 1 — Project Concept */}
+                  <div className="project-detail-split" style={{ display: "flex", gap: "2rem", margin: "4rem 0 0 0" }}>
+                    <div style={{ flex: 3, textAlign: "left", lineHeight: "1.8", color: "#555", fontSize: "12px", fontWeight: 300, opacity: 0.85 }}>
+                      <p>
+                        {t.projects.details.observatorioAraxas.concept}
+                      </p>
+                    </div>
+                    <div className="project-detail-split-spacer" style={{ flex: 4 }} />
+                  </div>
+
+                  {/* 3. Image 00 */}
+                  <div style={{ width: "100%", aspectRatio: "16/9", position: "relative", marginTop: "2rem" }}>
+                    <img
+                      src="/observatorio-araxas/00.webp"
+                      alt="Observatório da Terra - Vista 00"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/00.webp"); }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                  </div>
+
+                  {/* 4. Image 1 */}
+                  <div style={{ display: "flex", justifyContent: "center", width: "100%", margin: "2rem 0" }}>
+                    <img
+                      src="/observatorio-araxas/1.webp"
+                      alt="Observatório da Terra - Vista 1"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/1.webp"); }}
+                      style={{ width: "85%", maxWidth: "1100px", height: "auto", objectFit: "contain", cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                  </div>
+
+                  {/* 5. Text 2 — Complex & Three Cores */}
+                  <div className="project-detail-split" style={{ display: "flex", gap: "2rem", margin: "2rem 0" }}>
+                    <div className="project-detail-split-spacer" style={{ flex: 4 }} />
+                    <div style={{ flex: 3, textAlign: "left", lineHeight: "1.8", color: "#555", fontSize: "12px", fontWeight: 300, opacity: 0.85 }}>
+                      <p>
+                        {t.projects.details.observatorioAraxas.program}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* 6. Images 4.1 & 5 (Staggered Duo like Loft A / Casa Arcos) */}
+                  <div className="project-detail-duo" style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "flex-end",
+                    gap: "5rem",
+                    width: "100%",
+                    marginTop: "2rem"
+                  }}>
+                    <img
+                      src="/observatorio-araxas/4.1.webp"
+                      alt="Observatório da Terra - Vista 4.1"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/4.1.webp"); }}
+                      style={{ width: "48%", height: "auto", objectFit: "contain", cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                    <img
+                      src="/observatorio-araxas/5.webp"
+                      alt="Observatório da Terra - Vista 5"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/5.webp"); }}
+                      style={{ width: "42%", height: "auto", objectFit: "contain", cursor: "zoom-in", marginBottom: "4rem", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                  </div>
+
+                  {/* 7. Image 6.1 */}
+                  <div style={{ width: "100%", aspectRatio: "16/9", position: "relative", marginTop: "2rem" }}>
+                    <img
+                      src="/observatorio-araxas/6.1.webp"
+                      alt="Observatório da Terra - Vista 6.1"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/6.1.webp"); }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                  </div>
+
+                  {/* 8. Text 3 — Materiality, Circulation & Academic Credits */}
+                  <div className="project-detail-split" style={{ display: "flex", gap: "2rem", margin: "2rem 0" }}>
+                    <div style={{ flex: 3, textAlign: "left", lineHeight: "1.8", color: "#555", fontSize: "12px", fontWeight: 300, opacity: 0.85 }}>
+                      <p style={{ marginBottom: "1.5rem" }}>
+                        {t.projects.details.observatorioAraxas.materiality}
+                      </p>
+                      <p style={{ fontSize: "11px", color: "#888", letterSpacing: "0.03em" }}>
+                        {t.projects.details.observatorioAraxas.credits}
+                      </p>
+                    </div>
+                    <div className="project-detail-split-spacer" style={{ flex: 4 }} />
+                  </div>
+
+                  {/* 9. Image 7 (Cover Image) */}
+                  <div style={{ width: "100%", aspectRatio: "16/9", position: "relative" }}>
+                    <img
+                      src="/observatorio-araxas/7.webp"
+                      alt="Observatório da Terra - Vista 7 (Capa)"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/7.webp"); }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0, cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                  </div>
+
+                  {/* 10. Images 11.1 & 27 */}
+                  <div className="project-detail-duo" style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "flex-end",
+                    gap: "5rem",
+                    width: "100%",
+                    marginTop: "2rem"
+                  }}>
+                    <img
+                      src="/observatorio-araxas/11.1.webp"
+                      alt="Observatório da Terra - Vista 11.1"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/11.1.webp"); }}
+                      style={{ width: "44%", height: "auto", objectFit: "contain", cursor: "zoom-in", marginBottom: "3rem", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                    <img
+                      src="/observatorio-araxas/27.webp"
+                      alt="Observatório da Terra - Vista 27"
+                      onClick={(e) => { e.stopPropagation(); setLightboxImage("/observatorio-araxas/27.webp"); }}
+                      style={{ width: "48%", height: "auto", objectFit: "contain", cursor: "zoom-in", filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.15))" }}
+                    />
+                  </div>
+
+                  {/* 11. All 35 Images in a Single Horizontal Scrollable Roll */}
+                  <div style={{ marginTop: "6rem", paddingTop: "4rem", borderTop: "1px solid #f0f0f0" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "2rem", flexWrap: "wrap", gap: "1rem" }}>
+                      <h3 style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.3em", color: "#999", fontWeight: 300 }}>
+                        {t.projects.details.observatorioAraxas.allImagesTitle}
+                      </h3>
+                      <span style={{ fontSize: "0.65rem", textTransform: "uppercase", letterSpacing: "0.2em", color: "#bbb", fontWeight: 300 }}>
+                        {t.projects.details.observatorioAraxas.scrollHint}
+                      </span>
+                    </div>
+
+                    <div style={{ position: "relative" }}>
+                      <button
+                        type="button"
+                        aria-label="Rolar galeria para esquerda"
+                        onClick={() => scrollHorizontal(observatorioRollRef, "left")}
+                        style={{
+                          position: "absolute",
+                          left: "-0.75rem",
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          zIndex: 10,
+                          background: "rgba(255,255,255,0.9)",
+                          border: "1px solid #ececec",
+                          borderRadius: "50%",
+                          width: "36px",
+                          height: "36px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          cursor: "pointer",
+                          color: "#333",
+                          boxShadow: "0 4px 12px rgba(0,0,0,0.08)"
+                        }}
+                      >
+                        <ChevronLeft size={18} strokeWidth={1.5} />
+                      </button>
+
+                      <div
+                        ref={observatorioRollRef}
+                        onWheel={handleHorizontalWheel}
+                        className="horizontal-roll-strip"
+                        style={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: "1.5rem",
+                          overflowX: "auto",
+                          overflowY: "hidden",
+                          paddingBottom: "1.25rem",
+                          scrollSnapType: "x proximity"
+                        }}
+                      >
+                        {OBSERVATORIO_ARAXAS_IMAGES.map((imgSrc, idx) => (
+                          <div
+                            key={imgSrc}
+                            onClick={(e) => { e.stopPropagation(); setLightboxImage(imgSrc); }}
+                            style={{
+                              flex: "0 0 auto",
+                              height: "clamp(190px, 28vh, 270px)",
+                              cursor: "zoom-in",
+                              scrollSnapAlign: "start",
+                              overflow: "hidden",
+                              backgroundColor: "#f7f7f7"
+                            }}
+                          >
+                            <img
+                              src={imgSrc}
+                              alt={`Observatório da Terra - Imagem ${idx + 1}`}
+                              loading="lazy"
+                              style={{
+                                height: "100%",
+                                width: "auto",
+                                display: "block",
+                                objectFit: "contain",
+                                transition: "transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1)"
+                              }}
+                              className="hover-scale"
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        aria-label="Rolar galeria para direita"
+                        onClick={() => scrollHorizontal(observatorioRollRef, "right")}
+                        style={{
+                          position: "absolute",
+                          right: "-0.75rem",
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          zIndex: 10,
+                          background: "rgba(255,255,255,0.9)",
+                          border: "1px solid #ececec",
+                          borderRadius: "50%",
+                          width: "36px",
+                          height: "36px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          cursor: "pointer",
+                          color: "#333",
+                          boxShadow: "0 4px 12px rgba(0,0,0,0.08)"
+                        }}
+                      >
+                        <ChevronRight size={18} strokeWidth={1.5} />
+                      </button>
+                    </div>
                   </div>
 
                 </div>

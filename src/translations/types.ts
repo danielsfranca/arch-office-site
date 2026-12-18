@@ -69,6 +69,15 @@ export type Translation = {
             loftA: { desc1: string; desc2: string };
             casaArcos: { desc1: string; desc2: string };
             quartaEsquina: { desc1: string; desc2: string };
+            observatorioAraxas: {
+                title: string;
+                concept: string;
+                program: string;
+                materiality: string;
+                credits: string;
+                allImagesTitle: string;
+                scrollHint: string;
+            };
         };
     };
     visualization: {
