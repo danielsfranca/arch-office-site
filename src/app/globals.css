@@ -558,22 +558,22 @@ body {
 }
 
 .horizontal-project-item {
-  flex: 0 0 calc((100% - 6rem) / 3);
-  min-width: 280px;
+  flex: 0 0 calc((100% - 7.5rem) / 3.22);
+  min-width: 260px;
   scroll-snap-align: start;
 }
 
 @media (max-width: 1024px) {
   .horizontal-project-item {
-    flex: 0 0 calc((100% - 3rem) / 2);
-    min-width: 260px;
+    flex: 0 0 calc((100% - 5rem) / 2.25);
+    min-width: 240px;
   }
 }
 
 @media (max-width: 768px) {
   .horizontal-project-item {
-    flex: 0 0 82vw;
-    min-width: 240px;
+    flex: 0 0 78vw;
+    min-width: 220px;
   }
 
   .project-detail-split {

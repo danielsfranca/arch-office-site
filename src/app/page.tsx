@@ -410,7 +410,26 @@ export default function Home() {
   const touchStartXRef = useRef<number | null>(null);
   const projectsRollRef = useRef<HTMLDivElement>(null);
   const observatorioRollRef = useRef<HTMLDivElement>(null);
+  const [projectsRollEdges, setProjectsRollEdges] = useState<{ left: boolean; right: boolean }>({ left: false, right: true });
   const isDraggingRef = useRef(false);
+
+  const updateProjectsRollEdges = () => {
+    const el = projectsRollRef.current;
+    if (!el) return;
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setProjectsRollEdges((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+  };
+
+  useEffect(() => {
+    if (currentView !== "gallery_projects") return;
+    const raf = requestAnimationFrame(updateProjectsRollEdges);
+    window.addEventListener("resize", updateProjectsRollEdges);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", updateProjectsRollEdges);
+    };
+  }, [currentView]);
 
   const scrollHorizontal = (ref: React.RefObject<HTMLDivElement | null>, dir: "left" | "right") => {
     if (!ref.current) return;
@@ -1588,47 +1607,69 @@ export default function Home() {
                     </h3>
                   </div>
                   <div style={{ position: "relative", marginBottom: "8rem" }}>
-                    <button
-                      type="button"
-                      aria-label="Anterior"
-                      onClick={() => scrollHorizontal(projectsRollRef, "left")}
-                      style={{
-                        position: "absolute",
-                        left: "-1rem",
-                        top: "38%",
-                        transform: "translateY(-50%)",
-                        zIndex: 10,
-                        background: "rgba(255,255,255,0.9)",
-                        border: "1px solid #ececec",
-                        borderRadius: "50%",
-                        width: "36px",
-                        height: "36px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        cursor: "pointer",
-                        color: "#333",
-                        boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
-                        transition: "opacity 0.2s, transform 0.2s"
-                      }}
-                    >
-                      <ChevronLeft size={18} strokeWidth={1.5} />
-                    </button>
+                    {/* Left Gradient Blur Overlay (when first card is scrolled/clipped) */}
+                    {projectsRollEdges.left && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          top: 0,
+                          bottom: 0,
+                          width: "90px",
+                          zIndex: 8,
+                          pointerEvents: "none",
+                          background: "linear-gradient(to right, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 100%)",
+                          backdropFilter: "blur(5px)",
+                          WebkitBackdropFilter: "blur(5px)",
+                          maskImage: "linear-gradient(to right, black 35%, transparent 100%)",
+                          WebkitMaskImage: "linear-gradient(to right, black 35%, transparent 100%)",
+                          transition: "opacity 0.3s ease"
+                        }}
+                      />
+                    )}
+
+                    {projectsRollEdges.left && (
+                      <button
+                        type="button"
+                        aria-label="Anterior"
+                        onClick={() => scrollHorizontal(projectsRollRef, "left")}
+                        style={{
+                          position: "absolute",
+                          left: "0.5rem",
+                          top: "38%",
+                          transform: "translateY(-50%)",
+                          zIndex: 10,
+                          background: "rgba(255,255,255,0.92)",
+                          border: "1px solid rgba(0,0,0,0.08)",
+                          borderRadius: "50%",
+                          width: "36px",
+                          height: "36px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          cursor: "pointer",
+                          color: "#333",
+                          boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
+                          transition: "opacity 0.2s, transform 0.2s"
+                        }}
+                      >
+                        <ChevronLeft size={18} strokeWidth={1.5} />
+                      </button>
+                    )}
 
                     <div
                       ref={projectsRollRef}
+                      onScroll={updateProjectsRollEdges}
                       onWheel={handleHorizontalWheel}
-                      className="horizontal-roll-strip"
+                      className="no-scrollbar"
                       style={{
                         display: "flex",
                         flexDirection: "row",
-                        gap: "3rem",
+                        gap: "2.5rem",
                         overflowX: "auto",
                         overflowY: "hidden",
                         scrollSnapType: "x proximity",
-                        paddingBottom: "1.5rem",
-                        paddingLeft: "0.25rem",
-                        paddingRight: "0.25rem"
+                        paddingBottom: "0.5rem"
                       }}
                     >
                       {projectsData.filter(p => ["Residencial", "Comercial", "Institucional"].includes(p.category)).map(project => (
@@ -1646,32 +1687,55 @@ export default function Home() {
                       ))}
                     </div>
 
-                    <button
-                      type="button"
-                      aria-label="Próximo"
-                      onClick={() => scrollHorizontal(projectsRollRef, "right")}
-                      style={{
-                        position: "absolute",
-                        right: "-1rem",
-                        top: "38%",
-                        transform: "translateY(-50%)",
-                        zIndex: 10,
-                        background: "rgba(255,255,255,0.9)",
-                        border: "1px solid #ececec",
-                        borderRadius: "50%",
-                        width: "36px",
-                        height: "36px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        cursor: "pointer",
-                        color: "#333",
-                        boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
-                        transition: "opacity 0.2s, transform 0.2s"
-                      }}
-                    >
-                      <ChevronRight size={18} strokeWidth={1.5} />
-                    </button>
+                    {/* Right Gradient Blur Overlay (when 4th card peeks/is clipped) */}
+                    {projectsRollEdges.right && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          right: 0,
+                          top: 0,
+                          bottom: 0,
+                          width: "110px",
+                          zIndex: 8,
+                          pointerEvents: "none",
+                          background: "linear-gradient(to left, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 100%)",
+                          backdropFilter: "blur(5px)",
+                          WebkitBackdropFilter: "blur(5px)",
+                          maskImage: "linear-gradient(to left, black 35%, transparent 100%)",
+                          WebkitMaskImage: "linear-gradient(to left, black 35%, transparent 100%)",
+                          transition: "opacity 0.3s ease"
+                        }}
+                      />
+                    )}
+
+                    {projectsRollEdges.right && (
+                      <button
+                        type="button"
+                        aria-label="Próximo"
+                        onClick={() => scrollHorizontal(projectsRollRef, "right")}
+                        style={{
+                          position: "absolute",
+                          right: "0.5rem",
+                          top: "38%",
+                          transform: "translateY(-50%)",
+                          zIndex: 10,
+                          background: "rgba(255,255,255,0.92)",
+                          border: "1px solid rgba(0,0,0,0.08)",
+                          borderRadius: "50%",
+                          width: "36px",
+                          height: "36px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          cursor: "pointer",
+                          color: "#333",
+                          boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
+                          transition: "opacity 0.2s, transform 0.2s"
+                        }}
+                      >
+                        <ChevronRight size={18} strokeWidth={1.5} />
+                      </button>
+                    )}
                   </div>
 
                   {/* Category 2: Visualization */}
