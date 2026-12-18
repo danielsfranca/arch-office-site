@@ -20,6 +20,7 @@ const projectsData = [
   { id: 13, title: "Observatório da Terra: Estação dos Araxás", category: "Institucional", year: "2026", src: "/observatorio-araxas/7.webp" },
   { id: 201, title: "Renderizações Realistas", category: "Visualização", year: "", src: "/visualizacao/renderizacoes-realistas/_1.webp" },
   { id: 202, title: "Perspectivas Artísticas", category: "Visualização", year: "", src: "/visualizacao/perspectivas-artisticas/Extra 01.webp" },
+  { id: 203, title: "Peças Gráficas e Diagramação", category: "Visualização", year: "", src: "/visualizacao/pecas-graficas/1_500-planta-sonhos.webp" },
 ];
 
 const LOFT_A_IMAGES = [
@@ -131,6 +132,35 @@ const PLANTAS_HUMANIZADAS_IMAGES = [
   "/visualizacao/plantas-humanizadas/2.webp",
   "/visualizacao/plantas-humanizadas/3.webp",
   "/visualizacao/plantas-humanizadas/4.webp",
+];
+
+const PECAS_GRAFICAS_MAIN_IMAGES = [
+  "/visualizacao/pecas-graficas/1_500-planta-sonhos.webp",
+  "/visualizacao/pecas-graficas/20260808_150900_378a8ef1.webp",
+];
+
+const PECAS_GRAFICAS_GRID_IMAGES = [
+  "/visualizacao/pecas-graficas/20260808_150850_fd0dde7a.webp",
+  "/visualizacao/pecas-graficas/20260808_150854_26924b9f.webp",
+  "/visualizacao/pecas-graficas/3d-geral.webp",
+  "/visualizacao/pecas-graficas/corte-b.webp",
+  "/visualizacao/pecas-graficas/corte-c.webp",
+  "/visualizacao/pecas-graficas/detalhes.webp",
+  "/visualizacao/pecas-graficas/implantacao-linhas-claras.webp",
+  "/loft-a-plan.webp",
+  "/loft-a-section.webp",
+  "/casa-arcos/planta.webp",
+  "/casa-arcos/fachada.webp",
+  "/quarta-esquina/implantacao.webp",
+  "/quarta-esquina/corte.webp",
+  "/quarta-esquina/elevacao-oeste.webp",
+  "/quarta-esquina/planta-inferior.webp",
+  "/quarta-esquina/elevacao-qe.webp",
+];
+
+const PECAS_GRAFICAS_IMAGES = [
+  ...PECAS_GRAFICAS_MAIN_IMAGES,
+  ...PECAS_GRAFICAS_GRID_IMAGES,
 ];
 
 const BeforeAfterSlider = ({ before, after, onLightbox, label }: { before: string, after: string, onLightbox: (img: string) => void, label?: string }) => {
@@ -258,6 +288,9 @@ const ProjectCard = ({ project, onSelect, handleMouseEnter, handleMouseLeave }: 
     if (project.id === 202) {
       const mainImages = PERSPECTIVAS_ARTISTICAS_IMAGES.filter(s => !s.toLowerCase().includes("extra") && !s.toLowerCase().includes("base"));
       list = [project.src, ...mainImages.filter(s => s !== project.src)];
+    }
+    if (project.id === 203) {
+      list = PECAS_GRAFICAS_MAIN_IMAGES;
     }
     return list.length > 0 ? list : [project.src];
   }, [project.id, project.src]);
@@ -458,6 +491,9 @@ export default function Home() {
   const getLightboxGallery = (img: string | null): string[] => {
     if (!img) return [];
     const clean = cleanPath(img);
+    if (selectedProject?.id === 203 && PECAS_GRAFICAS_IMAGES.some(s => cleanPath(s) === clean)) {
+      return PECAS_GRAFICAS_IMAGES;
+    }
     if (LOFT_A_IMAGES.some(s => cleanPath(s) === clean)) return LOFT_A_IMAGES;
     if (CASA_ARCOS_IMAGES.some(s => cleanPath(s) === clean)) return CASA_ARCOS_IMAGES;
     if (QUARTA_ESQUINA_IMAGES.some(s => cleanPath(s) === clean)) return QUARTA_ESQUINA_IMAGES;
@@ -469,6 +505,7 @@ export default function Home() {
       return PERSPECTIVAS_ARTISTICAS_IMAGES.filter(s => !s.toLowerCase().includes("base"));
     }
     if (PLANTAS_HUMANIZADAS_IMAGES.some(s => cleanPath(s) === clean)) return PLANTAS_HUMANIZADAS_IMAGES;
+    if (PECAS_GRAFICAS_IMAGES.some(s => cleanPath(s) === clean)) return PECAS_GRAFICAS_IMAGES;
     return [img];
   };
 
@@ -500,10 +537,16 @@ export default function Home() {
   };
 
   const renderLightboxContent = (imgUrl: string) => {
-    const isPresentation = !imgUrl.includes("view2") &&
+    const isNoShadow = selectedProject?.id === 203 ||
+      imgUrl.includes("pecas-graficas") ||
+      imgUrl.includes("observatorio-araxas");
+
+    const isPresentation = selectedProject?.id !== 203 &&
+      !imgUrl.includes("view2") &&
       !imgUrl.includes("renderizacoes") &&
       !imgUrl.includes("perspectivas") &&
       !imgUrl.includes("plantas") &&
+      !imgUrl.includes("pecas-graficas") &&
       !imgUrl.includes("observatorio-araxas");
 
     if (isPresentation) {
@@ -543,7 +586,13 @@ export default function Home() {
         src={imgUrl}
         alt="Fullscreen Render"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxHeight: "95vh", maxWidth: "95vw", objectFit: "contain", userSelect: "none", boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}
+        style={{
+          maxHeight: "95vh",
+          maxWidth: "95vw",
+          objectFit: "contain",
+          userSelect: "none",
+          boxShadow: isNoShadow ? "none" : "0 20px 50px rgba(0,0,0,0.2)"
+        }}
       />
     );
   };
@@ -2542,6 +2591,85 @@ export default function Home() {
                     images={PERSPECTIVAS_ARTISTICAS_IMAGES.filter(s => s.toLowerCase().includes("extra"))} 
                     onLightbox={setLightboxImage} 
                   />
+                </div>
+              )}
+
+              {/* Gallery Content - Peças Gráficas e Diagramação (ID 203) */}
+              {selectedProject.id === 203 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "2rem", marginTop: "4rem", alignItems: "flex-start" }}>
+                  {/* 2 Main Large Images */}
+                  {PECAS_GRAFICAS_MAIN_IMAGES.map((imgSrc, idx) => (
+                    <div
+                      key={imgSrc}
+                      style={{
+                        width: "100%",
+                        maxWidth: "1200px",
+                        marginBottom: "6rem",
+                        border: "1px solid #f0f0f0",
+                        background: "#ffffff",
+                        cursor: "zoom-in",
+                        overflow: "hidden"
+                      }}
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={`Peças Gráficas e Diagramação - Principal ${idx + 1}`}
+                        onClick={(e) => { e.stopPropagation(); setLightboxImage(imgSrc); }}
+                        style={{
+                          width: "100%",
+                          height: "auto",
+                          display: "block",
+                          objectFit: "contain"
+                        }}
+                      />
+                    </div>
+                  ))}
+
+                  {/* Remaining Smaller Images Below (No drop-shadow) */}
+                  <div style={{ width: "100%", maxWidth: "1200px", marginTop: "4rem" }}>
+                    <h3 style={{ fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.2em", marginBottom: "3rem", opacity: 0.6, fontWeight: 300 }}>
+                      Plantas, Cortes e Diagramas
+                    </h3>
+                    <div
+                      className="gallery-grid"
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(2, 1fr)",
+                        gap: "2.5rem",
+                        width: "100%"
+                      }}
+                    >
+                      {PECAS_GRAFICAS_GRID_IMAGES.map((imgSrc, idx) => (
+                        <div
+                          key={imgSrc}
+                          style={{
+                            width: "100%",
+                            aspectRatio: "16/9",
+                            overflow: "hidden",
+                            cursor: "zoom-in",
+                            background: "#ffffff",
+                            border: "1px solid #f5f5f5",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center"
+                          }}
+                        >
+                          <img
+                            src={imgSrc}
+                            alt={`Peça Gráfica ${idx + 1}`}
+                            onClick={(e) => { e.stopPropagation(); setLightboxImage(imgSrc); }}
+                            className="hover-scale"
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "contain",
+                              transition: "transform 0.6s ease"
+                            }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
